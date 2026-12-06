@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trung tâm dự án</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--line:#e2e0d8;--acc:#c4552d;--ok:#2f7d4f;--warn:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--tx:#efeee9;--mut:#a09f97;--line:#363633;--acc:#e8825c;--ok:#5fb283;--warn:#e0b14f}}
+:root[data-theme="dark"]{--bg:#171716;--card:#222220;--tx:#efeee9;--mut:#a09f97;--line:#363633;--acc:#e8825c;--ok:#5fb283;--warn:#e0b14f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:28px 0 10px;color:var(--acc)}
+.sub{color:var(--mut);font-size:.9rem;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid currentColor;margin-left:6px;vertical-align:middle;font-weight:600}
+.b-stop{color:var(--warn)}.b-run{color:var(--ok)}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:10px 0 2px}
+ul{margin:4px 0;padding-left:20px}
+li{margin:2px 0}
+.meta{font-size:.8rem;color:var(--mut);margin-top:8px}
+.next{border-left:3px solid var(--acc);padding-left:10px}
+code,.box{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap}
+details summary{cursor:pointer;font-weight:600}
+.dept{border-left:4px solid var(--acc)}
+.dept h3{font-size:1.1rem}
+.role{color:var(--mut);font-size:.9rem;margin:0 0 6px}
+.chip{display:inline-block;font-size:.8rem;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:2px 4px 2px 0}
+.asst{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+.btn{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;margin-top:6px}
+.pri{font-weight:700;color:var(--acc)}
+.org{margin:0 0 8px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.root{border:2px solid var(--acc);text-align:center;font-weight:700}
+.nsub{font-size:.82rem;color:var(--mut);margin:2px 0 4px;font-weight:400}
+.kids{margin-left:24px}
+.kid{position:relative;padding:10px 0 0 24px}
+.kid::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--line)}
+.kid:last-child::after{bottom:auto;height:32px}
+.kid::before{content:"";position:absolute;left:0;top:32px;width:22px;border-top:2px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>🧭 Trung tâm dự án</h1>
+<p class="sub">Chỗ dùng chung cho mọi Claude: vào đây đọc trước, rồi làm tiếp dự án đang dừng. <span id="upd"></span></p>
+
+<h2>Dành cho Claude: cách dùng trang này</h2>
+<div class="card">
+<div class="lbl">Đầu phiên</div>
+<ul>
+<li>Đọc "Quy ước chung" và dự án người dùng nhắc tới; hỏi người dùng muốn làm tiếp dự án nào nếu chưa rõ.</li>
+<li>Muốn đọc lại trang: công cụ <code>Artifact</code>, action <code>read</code>, với link của trang.</li>
+</ul>
+<div class="lbl">Cuối mỗi phiên (bắt buộc)</div>
+<ul>
+<li>Dùng <code>Artifact</code> action <code>edit</code> với link của trang, sửa khối <code>DATA</code> trong file: cập nhật <code>updated</code>, <code>done</code>, <code>next</code>, <code>status</code> của dự án vừa làm; thêm dự án mới nếu có.</li>
+<li>Cập nhật cả mục <code>departments</code> (khối <code>DATA</code>): sửa <code>tasks</code> của phòng vừa làm (xong thì xóa, việc mới người dùng nêu thì thêm). Lời nhắc cho trợ lý tự sinh từ dữ liệu, không cần sửa.</li>
+<li>Chỉ ghi điều người dùng đã nói hoặc đã chốt, không ghi suy đoán. Không ghi mật khẩu, khóa, số tài khoản.</li>
+</ul>
+<div class="lbl">Link trang này</div>
+<div class="box" id="selfurl">https://claude.ai/artifact/C4xKsVr8kXcEFEA9V2K9gp</div>
+</div>
+
+<h2>Quy ước chung</h2>
+<div class="card"><ul id="conv"></ul></div>
+
+<h2>Sơ đồ khối các phòng</h2>
+<div class="org" id="org"></div>
+
+<h2>Phòng ban (công ty ảo)</h2>
+<p class="sub" style="margin-bottom:10px">Mỗi phòng có vai trò, việc cần làm và một trợ lý riêng. Muốn làm việc của phòng nào: mở chat Claude mới, bấm "Chép lời nhắc" của phòng đó rồi dán vào.</p>
+<div id="depts"></div>
+
+<h2>Dự án</h2>
+<div id="projects"></div>
+</main>
+
+<script>
+/* ===== DATA: Claude chỉ sửa khối này ===== */
+const DATA = {
+  updated: "2026-12-06",
+  conventions: [
+    "Trả lời bằng tiếng Việt, ngắn gọn, đi thẳng vào việc.",
+    "Cần hỏi sở thích thì hỏi dạng trắc nghiệm (tối đa 3 câu mỗi lượt) trước khi làm, không hỏi dài dòng.",
+    "Hướng dẫn từng bước cụ thể, làm được ngay (bấm đâu, gõ gì). Làm đơn giản, dễ trước, tối ưu sau.",
+    "Luôn tự rà lỗi logic, nói rõ đã kiểm tra gì và chưa thử trên phần cứng thật những gì.",
+    "Cài đặt (WiFi, MQTT, mật khẩu, giới hạn thời gian) để ngoài code, đổi được mà không cần nạp lại firmware.",
+    "Mỗi lần tạo index.html thì đăng (publish) ngay để người dùng mở link xem liền.",
+    "Mỗi lần sửa app có số phiên bản thì tăng số phiên bản để biết đang dùng bản nào."
+  ],
+  departments: [
+    {
+      icon: "🏛️", name: "Ban điều hành",
+      role: "Giữ quy ước chung, cập nhật trang này, phân việc cho các phòng và nhắc việc đang dừng.",
+      assistant: { name: "Trợ lý Điều hành", job: "Tổng hợp tình hình mọi phòng, đề xuất phòng nào nên làm trước, giữ trang Trung tâm dự án luôn đúng." },
+      projects: [],
+      tasks: ["Hỏi người dùng muốn ưu tiên phòng nào trước."]
+    },
+    {
+      icon: "🛒", name: "Phòng Kinh doanh - Bán lẻ",
+      role: "Lo quán tạp hóa: kho, bán hàng, công nợ, doanh thu, nhân viên.",
+      assistant: { name: "Trợ lý Bán lẻ", job: "Làm tiếp app Sổ Tạp Hóa; nhớ tăng APP_BUILD mỗi lần sửa và nhắc người dùng tự tải index.html mới lên." },
+      projects: ["Quản lý tạp hóa (Sổ Tạp Hóa)"],
+      tasks: ["Mở rộng tab Việc cần làm: mục tiêu, lưu kết quả, phân tích khách hàng, chiến lược.", "Làm người ảo trợ lý cho quản lý và nhân viên.", "Viết hướng dẫn sử dụng chi tiết có hình minh họa ở tab Việc làm."]
+    },
+    {
+      icon: "🚛", name: "Phòng Vận tải",
+      role: "Quản lý 6 đầu xe kéo, mooc, tài xế và đặc biệt là lốp xe.",
+      assistant: { name: "Trợ lý Vận tải", job: "Làm tiếp app quản lý xe và lốp; xử lý báo vá lốp từ biên lai." },
+      projects: ["Quản lý xe đầu kéo và lốp xe"],
+      tasks: ["Xử lý biên lai vá mà mọi ảnh đều không cho biết vị trí lốp: hỏi người dùng muốn cách nào."]
+    },
+    {
+      icon: "🔌", name: "Phòng Kỹ thuật - Mạch IoT",
+      role: "Mạch ESP8266, relay, MQTT, web điều khiển và máy chạy nền (tưới, bón phân, đèn L112).",
+      assistant: { name: "Trợ lý Mạch", job: "Làm theo 3 skill esp8266-mqtt-firmware, mqtt-web-controller, mqtt-background-planner; tự rà lỗi logic và nói rõ chưa thử trên phần cứng thật." },
+      projects: ["Tưới + bón phân ESP8266 (vườn cây thông minh)"],
+      tasks: ["Hỏi người dùng đang cần gì tiếp.", "Người dùng chỉ có file biên dịch v5.1, chưa có mã nguồn .ino: hỏi cách lấy lại hoặc viết lại."]
+    },
+    {
+      icon: "💡", name: "Phòng Ý tưởng - Thử nghiệm",
+      role: "Các dự án mới chốt yêu cầu, chưa xây: làm bản thử đơn giản trước.",
+      assistant: { name: "Trợ lý Thử nghiệm", job: "Làm bản thử nhỏ, dễ trước tối ưu sau; hỏi bằng trắc nghiệm ngắn." },
+      projects: ["App đếm sản phẩm bằng hình", "Camera Yoosee cảnh báo người trong vùng"],
+      tasks: ["Đếm sản phẩm: hỏi loại sản phẩm và cách chụp hình, rồi làm bản thử.", "Yoosee: xem tính năng sẵn có của camera/app trước (không có thiết bị chạy 24/7), rồi hỏi người dùng."]
+    }
+  ],
+  projects: [
+    {
+      name: "Tưới + bón phân ESP8266 (vườn cây thông minh)",
+      status: "dừng",
+      updated: "2026-11-16",
+      summary: "NodeMCU ESP8266 điều khiển 2 relay (bơm nước, bơm phân) qua MQTT TLS (EMQX Cloud); web 1 file HTML; máy chạy nền GitHub Actions lập kế hoạch tưới theo dự báo thời tiết. Cùng quy ước với dự án đèn L112.",
+      done: [
+        "Bản v5 / T500: tuoi_bonphan_v5.html, .ino và planner chạy nền.",
+        "Đã tạo 3 skill từ dự án: esp8266-mqtt-firmware, mqtt-web-controller, mqtt-background-planner.",
+        "Đã chọn: nhập tay L/phút của bơm (ước tính lưu lượng = L/phút × thời gian chạy, không có cảm biến), thông báo cả trên web và Telegram.",
+        "Đã yêu cầu thêm: giới hạn thời gian/lưu lượng tối đa, lịch phun dự định, giám sát tưới tự động theo AI, thông báo thời gian + lưu lượng.",
+        "Màn cài đặt tưới tự động AI: mỗi ngày hiện đủ ngày/tháng/năm, giờ bắt đầu, giờ kết thúc, thời lượng (chỉ sửa web)."
+      ],
+      next: "Hỏi người dùng đang cần gì tiếp. Lưu ý: người dùng chỉ có file đã biên dịch tuoi_bonphan_v51_ino.bin (v5.1), chưa có mã nguồn .ino của bản này."
+    },
+    {
+      name: "Quản lý tạp hóa (Sổ Tạp Hóa)",
+      status: "dừng",
+      updated: "2026-10-28",
+      summary: "App quản lý quán tạp hóa trên điện thoại và máy tính: kho, bán hàng, công nợ, doanh thu, quét mã vạch. Chạy trên Cloudflare, đồng bộ qua Google Sheet bằng Apps Script (Code.gs). Mỗi lần sửa phải tăng APP_BUILD trong index.html (hiện v219, 2026-10-28) và người dùng tự tải index.html mới lên.",
+      done: [
+        "Phân quyền: quản lý toàn quyền; nhân viên chỉ quét nhập kho/tra giá, không thấy giá vốn, không sửa giá/xóa.",
+        "Quản lý hàng theo lô (HSD riêng, trừ kho theo FEFO); quét mã: có sẵn thì hiện, mã mới thì tự lấy thông tin từ mạng.",
+        "Bán nguyên thùng/lẻ/lon lạnh: đếm riêng số lon trong tủ mát (v94 có 'cách bán').",
+        "Báo cáo cuối ngày: đếm tiền theo mệnh giá, bấm 'Xác nhận' mới lưu, tự điền tiền đầu ngày hôm sau.",
+        "Công nợ: khách vay/mượn tiền thao tác ở mục Công nợ; nợ mua hàng ghi ở màn Bán hàng.",
+        "Đăng nhập: chọn tên + mã PIN, nút vân tay riêng (từ v219). Nhãn phiên bản chỉ hiện cuối trang; nút 📖 hướng dẫn ở đầu trang.",
+        "Màn Bán hàng: ô 'Tên khách hàng' duy nhất (gõ ra gợi ý hoặc bấm ▾ chọn)."
+      ],
+      next: "Các việc người dùng đã muốn: tab 'Việc cần làm' mở rộng (mục tiêu, lưu kết quả, phân tích khách hàng, chiến lược), 'người ảo' trợ lý cho quản lý và nhân viên, hướng dẫn sử dụng chi tiết có hình minh họa ở tab Việc làm. Hỏi người dùng làm mục nào trước."
+    },
+    {
+      name: "Quản lý xe đầu kéo và lốp xe",
+      status: "dừng",
+      updated: "2026-10-27",
+      summary: "App cho 6 đầu xe kéo, chủ yếu quản lý lốp (mỗi lốp có số seri), mooc gắn cố định với xe. Người dùng: 1 quản lý, 1 trợ lý, các tài xế. Chạy trên điện thoại và máy tính, lưu dữ liệu dùng chung bằng Google Sheet.",
+      done: [
+        "Giao diện mẫu 6 mục: Danh sách xe, Danh sách lốp, Báo cáo vá lốp, Đảo/đổi lốp, Thay lốp, Báo cáo–Thống kê.",
+        "Sơ đồ lốp đầu kéo 10 lốp (Trước 2 + Giữa 8), vẽ hình đầu kéo nét đứt; tab ngang; mooc xem ngay trên màn hình xe.",
+        "Thêm/xóa/sửa xe, đảo thứ tự xe, ảnh xe; thêm lốp theo lô, seri bổ sung sau.",
+        "Quét mã (camera) tìm lốp: có quét từ ảnh, bật đèn, phóng to.",
+        "Báo vá lốp từ ảnh biên lai: một biên lai nhiều lốp thì tạo nhiều lần vá; AI đọc biên lai trước rồi xem tất cả ảnh cùng nhau để đoán vị trí, nêu lý do, học theo cái được dạy."
+      ],
+      next: "Vấn đề còn lại: có biên lai vá mà mọi ảnh đều chỉ là ảnh vá, không ảnh nào xác định vị trí lốp nên AI không đọc được vị trí. Hỏi người dùng muốn xử lý thế nào."
+    },
+    {
+      name: "App đếm sản phẩm bằng hình",
+      status: "dừng",
+      updated: "2026-10-12",
+      summary: "App chạy trên cả máy tính và điện thoại: đưa một tấm hình vào là app tự đếm sản phẩm.",
+      done: ["Mới chốt yêu cầu, chưa xây."],
+      next: "Hỏi người dùng đếm loại sản phẩm nào và hình chụp ra sao, rồi làm bản thử đơn giản."
+    },
+    {
+      name: "Camera Yoosee cảnh báo người trong vùng",
+      status: "dừng",
+      updated: "2026-10-11",
+      summary: "Người dùng có camera Yoosee, muốn nhận thông báo khi có người vào vùng do mình tự khoanh. Chỉ có một điện thoại dùng hằng ngày, không có điện thoại cũ hay máy tính chạy 24/7.",
+      done: ["Mới chốt yêu cầu và giới hạn thiết bị."],
+      next: "Tìm cách không cần thiết bị chạy 24/7 (xem tính năng sẵn có của camera/app Yoosee trước), rồi hỏi người dùng."
+    }
+  ]
+};
+/* ===== HẾT DATA ===== */
+
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  $("upd").textContent="Cập nhật lần cuối: "+DATA.updated+".";
+  DATA.conventions.forEach(function(t){$("conv").appendChild(el("li",null,t))});
+  var SELF=$("selfurl").textContent.trim();
+  var org=$("org");
+  if(DATA.departments.length){
+    var rt=DATA.departments[0];
+    var rn=el("div","node root",rt.icon+" "+rt.name);
+    rn.appendChild(el("div","nsub","🤖 "+rt.assistant.name));
+    org.appendChild(rn);
+    var kids=el("div","kids");
+    DATA.departments.slice(1).forEach(function(d){
+      var k=el("div","kid"),n=el("div","node");
+      n.appendChild(el("strong",null,d.icon+" "+d.name));
+      n.appendChild(el("div","nsub","🤖 "+d.assistant.name+" · "+d.projects.length+" dự án · "+d.tasks.length+" việc"));
+      if(d.projects.length){var w=el("div");d.projects.forEach(function(p){w.appendChild(el("span","chip",p))});n.appendChild(w)}
+      k.appendChild(n);kids.appendChild(k);
+    });
+    org.appendChild(kids);
+  }
+  function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){b.textContent="Đã chép ✓"},function(){b.textContent="Bấm giữ vào ô để chép"})}catch(e){b.textContent="Bấm giữ vào ô để chép"}}
+  DATA.departments.forEach(function(d){
+    var c=el("div","card dept");
+    c.appendChild(el("h3",null,d.icon+" "+d.name));
+    c.appendChild(el("p","role",d.role));
+    if(d.projects.length){
+      c.appendChild(el("div","lbl","Dự án"));
+      var w=el("div");
+      d.projects.forEach(function(n){
+        var st="";DATA.projects.forEach(function(p){if(p.name===n)st=p.status});
+        w.appendChild(el("span","chip",n+(st?" · "+st:"")));
+      });
+      c.appendChild(w);
+    }
+    c.appendChild(el("div","lbl","Việc cần làm"));
+    var u=el("ul");d.tasks.forEach(function(t,i){var li=el("li",null,t);if(i===0)li.className="pri";u.appendChild(li)});c.appendChild(u);
+    var a=el("div","asst");
+    a.appendChild(el("strong",null,"🤖 "+d.assistant.name));
+    a.appendChild(el("div",null,d.assistant.job));
+    var prompt="Bạn là "+d.assistant.name+" của "+d.name+". Vai trò: "+d.role+" Nhiệm vụ của bạn: "+d.assistant.job+"\n\nTrước hết dùng công cụ Artifact (action read) đọc trang Trung tâm dự án: "+SELF+". Đọc Quy ước chung"+(d.projects.length?" và các dự án: "+d.projects.join("; "):"")+". Việc ưu tiên của phòng: "+d.tasks.join(" | ")+"\nHỏi người dùng muốn làm việc nào nếu chưa rõ. Cuối phiên, cập nhật khối DATA của trang (Artifact action edit): dự án vừa làm và danh sách tasks của phòng.";
+    var b=el("button","btn","Chép lời nhắc");
+    b.type="button";b.onclick=function(){copy(prompt,b)};
+    a.appendChild(b);
+    var dt=el("details");dt.appendChild(el("summary",null,"Xem lời nhắc"));dt.appendChild(el("div","box",prompt));
+    a.appendChild(dt);
+    c.appendChild(a);
+    $("depts").appendChild(c);
+  });
+  DATA.projects.forEach(function(p){
+    var c=el("div","card"),h=el("h3",null,p.name);
+    h.appendChild(el("span","badge "+(p.status==="dừng"?"b-stop":"b-run"),p.status==="dừng"?"đang dừng":p.status));
+    c.appendChild(h);
+    c.appendChild(el("div",null,p.summary));
+    c.appendChild(el("div","lbl","Đã có"));
+    var u=el("ul");p.done.forEach(function(d){u.appendChild(el("li",null,d))});c.appendChild(u);
+    c.appendChild(el("div","lbl","Làm tiếp"));
+    c.appendChild(el("div","next",p.next));
+    c.appendChild(el("div","meta","Cập nhật: "+p.updated));
+    $("projects").appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
